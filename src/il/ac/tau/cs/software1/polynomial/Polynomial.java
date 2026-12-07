@@ -103,7 +103,7 @@ public class Polynomial {
 		int n = Math.max(deg, polynomial.getDegree());
 		double[] sum = new double[n+1];
 		for (int i=0;i<n+1;i++){
-			sum[i]+= (this.getCoefficient(i)+polynomial.getCoefficient(i));
+			sum[i] = (this.getCoefficient(i)+polynomial.getCoefficient(i));
 		}
 		return new Polynomial(sum);
 	}
@@ -125,8 +125,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double res = 0.0;
+		for (int i=0;i<deg+1;i++){
+			res+= co[i]*(Math.pow(co[i], i));
+		}
+		return res;
 	}
 
 	/*
