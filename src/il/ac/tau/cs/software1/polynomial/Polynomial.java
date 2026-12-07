@@ -68,6 +68,24 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if (n==deg && c==0.0){
+			co[n] = c;
+			for(int i=0;i<deg;i++){
+			if (co[i]!=0){
+				deg = i;
+			}
+		}
+		}
+		else if (n<=co.length)
+			co[n] = c;
+		else{
+			double[] temp = new double[n];
+			for(int i=0;i<co.length;i++){
+				temp[i] = co[i];
+			}
+			temp[n] = c;
+			co = temp;
+		}
 	}
 
 	/*
