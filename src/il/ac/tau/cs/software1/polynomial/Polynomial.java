@@ -127,7 +127,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double res = 0.0;
 		for (int i=0;i<deg+1;i++){
-			res+= co[i]*(Math.pow(co[i], i));
+			res+= co[i]*(Math.pow(x, i));
 		}
 		return res;
 	}
@@ -140,8 +140,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (deg==0)
+			return new Polynomial();
+		double[] deriv = new double[deg];
+		for (int i=0;i<deg;i++){
+			deriv[i] = (i+1)*co[i+1];
+		}
+		return new Polynomial(deriv);
 	}
 
 	/*
