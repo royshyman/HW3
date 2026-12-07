@@ -42,14 +42,18 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
+		return deg;
+	}
+
+	private void updateDegree(){
 		deg = 0;
 		for(int i=0;i<co.length;i++){
 			if (co[i]!=0){
 				deg = i;
 			}
 		}
-		return deg;
 	}
+
 
 	/*
 	 * Returns the coefficient of x^n in this polynomial
@@ -72,19 +76,21 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
+		
 		if (n<co.length){							//case n in co.length
 			co[n] = c;
-			deg = this.getDegree();
+			updateDegree();
 		}
 		else{											//case n larger than co.length
+			if (c==0.0)
+				return;									//c is already 0 no need to update
 			double[] temp = new double[n+1];
 			for(int i=0;i<co.length;i++){
 				temp[i] = co[i];
 			}
-			temp[n] = c;
 			co = temp;
-			if (co[n]!=0)
-				deg = n;
+			co[n] = c;
+			updateDegree();
 		}
 	}
 
@@ -94,6 +100,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
+		int n = Math.max(deg, polynomial.getDegree());
 		// TODO (Question 3): implement
 		return null;
 	}
