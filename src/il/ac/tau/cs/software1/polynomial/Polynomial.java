@@ -42,7 +42,12 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
+		deg = 0;
+		for(int i=0;i<co.length;i++){
+			if (co[i]!=0){
+				deg = i;
+			}
+		}
 		return deg;
 	}
 
@@ -54,7 +59,7 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		// TODO (Question 1): implement
-		if (n<=deg)
+		if (n<co.length)
 			return co[n];
 		else
 			return 0.0;
@@ -67,18 +72,9 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		if (n==deg && c==0.0){							//case need to adjust deg lower
+		if (n<co.length){							//case n in co.length
 			co[n] = c;
-			for(int i=0;i<deg;i++){
-			if (co[i]!=0){
-				deg = i;
-			}
-		}
-		}
-		else if (n<=co.length){							//case n in co.length
-			if (n>deg)
-				deg = n;
-			co[n] = c;
+			deg = this.getDegree();
 		}
 		else{											//case n larger than co.length
 			double[] temp = new double[n+1];
