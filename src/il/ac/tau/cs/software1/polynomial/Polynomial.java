@@ -67,8 +67,7 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
-		if (n==deg && c==0.0){
+		if (n==deg && c==0.0){							//case need to adjust deg lower
 			co[n] = c;
 			for(int i=0;i<deg;i++){
 			if (co[i]!=0){
@@ -76,15 +75,19 @@ public class Polynomial {
 			}
 		}
 		}
-		else if (n<=co.length)
+		else if (n<=co.length){							//case n in co.length
+			if (n>deg)
+				deg = n;
 			co[n] = c;
+		}
 		else{
-			double[] temp = new double[n];
+			double[] temp = new double[n+1];
 			for(int i=0;i<co.length;i++){
 				temp[i] = co[i];
 			}
 			temp[n] = c;
 			co = temp;
+			deg = n;
 		}
 	}
 
