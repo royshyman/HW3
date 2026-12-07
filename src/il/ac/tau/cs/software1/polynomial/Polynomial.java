@@ -101,8 +101,11 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int n = Math.max(deg, polynomial.getDegree());
-		// TODO (Question 3): implement
-		return null;
+		double[] sum = new double[n+1];
+		for (int i=0;i<n+1;i++){
+			sum[i]+= (this.getCoefficient(i)+polynomial.getCoefficient(i));
+		}
+		return new Polynomial(sum);
 	}
 
 	/*
@@ -111,8 +114,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] mul = new double[deg+1];
+		for (int i=0;i<deg+1;i++){
+			mul[i] = co[i]*a;
+		}
+		return new Polynomial(mul);
 	}
 
 	/*
