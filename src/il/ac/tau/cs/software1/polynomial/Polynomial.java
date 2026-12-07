@@ -80,14 +80,15 @@ public class Polynomial {
 				deg = n;
 			co[n] = c;
 		}
-		else{
+		else{											//case n larger than co.length
 			double[] temp = new double[n+1];
 			for(int i=0;i<co.length;i++){
 				temp[i] = co[i];
 			}
 			temp[n] = c;
 			co = temp;
-			deg = n;
+			if (co[n]!=0)
+				deg = n;
 		}
 	}
 
