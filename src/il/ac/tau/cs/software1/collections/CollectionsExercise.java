@@ -66,10 +66,4 @@ public class CollectionsExercise {
 		return copy;
 	}
 
-	//public static void main(String[] args) {
-	//	List<Integer> lst = new ArrayList<>();
-	//	lst.add(1);lst.add(2);lst.add(3);lst.add(10);lst.add(14);
-	//	System.out.println(lst);
-	//	System.out.println(weirdSort(lst, 7));
-	//}
 }
