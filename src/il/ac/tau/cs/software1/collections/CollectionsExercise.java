@@ -55,10 +55,9 @@ public class CollectionsExercise {
 
 			@Override
 			public int compare(Integer a, Integer b) {
-				// TODO Auto-generated method stub
 				double cosA = Math.cos(a%p);
 				double cosB = Math.cos(b%p);
-				return Double.compare(a, b);
+				return Double.compare(cosA, cosB);
 			}
 		}
 		WierdComp wierdComp = new WierdComp();
