@@ -61,9 +61,15 @@ public class CollectionsExercise {
 			}
 		}
 		WierdComp wierdComp = new WierdComp();
-		List<Integer> copy = new ArrayList<>();
-		Collections.copy(copy, lst);
+		List<Integer> copy = new ArrayList<>(lst);
 		Collections.sort(copy, wierdComp);
 		return copy;
 	}
+
+	//public static void main(String[] args) {
+	//	List<Integer> lst = new ArrayList<>();
+	//	lst.add(1);lst.add(2);lst.add(3);lst.add(10);lst.add(14);
+	//	System.out.println(lst);
+	//	System.out.println(weirdSort(lst, 7));
+	//}
 }
